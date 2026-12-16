@@ -12,6 +12,7 @@ import SdlGamepadKeyNavigation 1.0
 
 ApplicationWindow {
     property bool pollingActive: false
+    readonly property bool inMultiView: !!stackView.currentItem && stackView.currentItem.multiView === true
 
     // Set by SettingsView to force the back operation to pop all
     // pages except the initial view. This is required when doing
@@ -399,6 +400,13 @@ ApplicationWindow {
                 }
             }
 
+            ToolButton {
+                visible: hasMultiView && stackView.currentItem instanceof PcView
+                text: "2×2 분할 보기"
+                font.bold: true
+                onClicked: stackView.push("qrc:/gui/MultiView.qml", {computers: stackView.currentItem.computerModel})
+            }
+
             NavigableToolButton {
                 id: addPcButton
                 visible: stackView.currentItem instanceof PcView
@@ -412,6 +420,7 @@ ApplicationWindow {
 
                 Shortcut {
                     id: newPcShortcut
+                    enabled: !window.inMultiView
                     sequence: StandardKey.New
                     onActivated: addPcButton.clicked()
                 }
@@ -476,6 +485,7 @@ ApplicationWindow {
 
                 Shortcut {
                     id: helpShortcut
+                    enabled: !window.inMultiView
                     sequence: StandardKey.HelpContents
                     onActivated: helpButton.clicked()
                 }
@@ -508,6 +518,7 @@ ApplicationWindow {
 
             NavigableToolButton {
                 id: settingsButton
+                enabled: !window.inMultiView
 
                 iconSource:  "qrc:/res/settings.svg"
 
@@ -519,6 +530,7 @@ ApplicationWindow {
 
                 Shortcut {
                     id: settingsShortcut
+                    enabled: !window.inMultiView
                     sequence: StandardKey.Preferences
                     onActivated: settingsButton.clicked()
                 }

@@ -247,6 +247,8 @@ HEADERS += \
 ffmpeg {
     message(FFmpeg decoder selected)
 
+    HEADERS += multiview/gridtile.h multiview/gridstream.h multiview/worker.h
+    SOURCES += multiview/gridtile.cpp multiview/gridstream.cpp multiview/worker.cpp
     DEFINES += HAVE_FFMPEG
     SOURCES += \
         streaming/video/ffmpeg.cpp \

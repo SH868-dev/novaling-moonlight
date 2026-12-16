@@ -16,6 +16,8 @@ class ComputerModel : public QAbstractListModel
         WakeableRole,
         StatusUnknownRole,
         ServerSupportedRole,
+        UuidRole,
+        SunshineRole,
         DetailsRole
     };
 

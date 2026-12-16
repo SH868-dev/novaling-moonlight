@@ -42,6 +42,10 @@ QVariant ComputerModel::data(const QModelIndex& index, int role) const
         return computer->state == NvComputer::CS_UNKNOWN;
     case ServerSupportedRole:
         return computer->isSupportedServerVersion;
+    case UuidRole:
+        return computer->uuid;
+    case SunshineRole:
+        return !computer->isNvidiaServerSoftware;
     case DetailsRole: {
         QString state, pairState;
 
@@ -109,6 +113,8 @@ QHash<int, QByteArray> ComputerModel::roleNames() const
     names[WakeableRole] = "wakeable";
     names[StatusUnknownRole] = "statusUnknown";
     names[ServerSupportedRole] = "serverSupported";
+    names[UuidRole] = "hostUuid";
+    names[SunshineRole] = "sunshine";
     names[DetailsRole] = "details";
 
     return names;

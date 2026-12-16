@@ -27,6 +27,8 @@
 
 #ifdef HAVE_FFMPEG
 #include "streaming/video/ffmpeg.h"
+#include "multiview/gridtile.h"
+#include "multiview/worker.h"
 #endif
 
 #if defined(Q_OS_WIN32)
@@ -449,6 +451,13 @@ int main(int argc, char *argv[])
         // Initialize paths for standard installation
         Path::initialize(false);
     }
+
+#ifdef HAVE_FFMPEG
+    if (argc == 2 && QByteArray(argv[1]) == "--multiview-worker") {
+        QCoreApplication worker(argc, argv);
+        return MultiView::runWorker();
+    }
+#endif
 
     // Override the default QML cache directory with the one we chose
     if (qEnvironmentVariableIsEmpty("QML_DISK_CACHE_PATH")) {
@@ -941,6 +950,9 @@ int main(int argc, char *argv[])
     qputenv("SDL_VIDEO_X11_WMCLASS", "com.moonlight_stream.Moonlight");
 
     // Register our C++ types for QML
+#ifdef HAVE_FFMPEG
+    qmlRegisterType<GridTile>("MultiView", 1, 0, "GridTile");
+#endif
     qmlRegisterType<ComputerModel>("ComputerModel", 1, 0, "ComputerModel");
     qmlRegisterType<AppModel>("AppModel", 1, 0, "AppModel");
     qmlRegisterUncreatableType<Session>("Session", 1, 0, "Session", "Session cannot be created from QML");
@@ -1046,6 +1058,7 @@ int main(int argc, char *argv[])
     }
 
     if (hasGUI) {
+        engine.rootContext()->setContextProperty("hasMultiView", qmlTypeId("MultiView", 1, 0, "GridTile") >= 0);
         engine.rootContext()->setContextProperty("initialView", initialView);
         engine.rootContext()->setContextProperty("isGuiLaunch", commandLineParserResult == GlobalCommandLineParser::NormalStartRequested);
 
